@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speed Calc</title>
+    <style>
+        body
+        {  
+            display: flex;
+            justify-content: center;
+            padding: 120px;
+            font-family: sans-serif;
+        }
+        .container
+        {
+            position: fixed;
+            background-color: #d8d1ff;
+            width: 500px;
+            height: 400px;
+            border-radius: 30px;
+            margin-top: 80px;
+            margin-left: 26px;
+        }
+        .net
+        {
+            display: flex;
+            background-color: #645a9f;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            margin-top: -20px;
+            height: 50px;  
+        }
+        h2
+        {
+            text-align: center;
+            font-weight: 300;
+            color: white;
+            margin-left: 170px;
+            margin-top: 8px;
+        }
+        input
+        {
+            width: 20rem;
+            height: 28px;
+            border: 1px solid black;
+            border-radius: 15px;
+            background-color: white;
+            margin-top: 10px;
+            margin-right: -50px;
+            display: block;
+        }
+        label
+        {
+           font-size: 15px;
+           display: block;
+           margin-top: 10px;
+        }
+        .sal
+        {
+            margin-left: 85px; 
+            margin-top: 50px;
+        }
+        button
+        {
+            width: 20rem;
+            height: 32px;
+            margin-top: 30px;
+            border: 1px solid black;
+            border-radius: 15px;
+            background-color: #645a9f;
+            color: white;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover
+        {
+            background-color: 645a9f;
+            color: black;
+        }
+        p
+        { 
+            color: rgb(184, 8, 8);
+        } 
+          .top-img
+        {
+            margin-top: -128px;
+            margin-left: -657px;
+        }
+        img{ 
+            width: 48rem;
+            height: 48rem; 
+        }
+       
+    </style>
+</head>
+<body>  
+    <div class="container">
+        <div class="net">
+           <h2>Speed Calculation</h2>
+        </div> 
+        <div class="sal">
+            <label for="">Distance </label>
+            <input type="number" id="dis">
+             <label for="">Time</label>
+            <input type="number" id="time"> 
+            <button type="button" onclick="getSpeed()">Get Speed</button>
+            <p id = "speed"></p>
+        </div>  
+    </div>
+    <script>
+        function getSpeed()
+        { 
+            const distance = parseFloat(document.getElementById('dis').value) || 0
+            const time = parseFloat(document.getElementById('time').value) || 0 
+            if(distance === 0 || time ===  0)
+              document.getElementById('speed').innerHTML = `Kindly Enter Value`;
+            else
+            {
+              const Total = (distance / time); 
+              document.getElementById('speed').innerHTML = `Total Speed : ${Total.toFixed(2)}`
+              document.getElementById('speed').style.color = 'black'
+            } 
+        }
+    </script>
+</body>
+</html>
